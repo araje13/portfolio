@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anuj Raje — Engineering & Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2137;
+    --navy-mid: #1F4E79;
+    --navy-light: #2E6FAD;
+    --gold: #C8973A;
+    --gold-light: #E8B85A;
+    --cream: #F7F3EE;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --gray-light: #F1F0EE;
+    --text: #1A1A2E;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(13, 33, 55, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,151,58,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, rgba(31,78,121,0.4) 0%, rgba(200,151,58,0.08) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,58,0.06) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero-desc {
+    font-size: 17px; line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.05em;
+    border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    align-self: center;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(200,151,58,0.06); }
+  .stat-card:first-child { border-top-left-radius: 4px; }
+  .stat-card:nth-child(2) { border-top-right-radius: 4px; }
+  .stat-card:nth-child(3) { border-bottom-left-radius: 4px; }
+  .stat-card:last-child { border-bottom-right-radius: 4px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 60px; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 16px; color: var(--gray);
+    line-height: 1.6; max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-left { position: sticky; top: 100px; }
+  .about-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(31,78,121,0.08);
+    border-left: 3px solid var(--navy-mid);
+    font-size: 13px; font-weight: 500;
+    color: var(--navy-mid);
+    margin-bottom: 12px;
+  }
+  .about-body {
+    font-size: 16px; line-height: 1.8;
+    color: #444; margin-bottom: 24px;
+  }
+  .competency-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .competency {
+    padding: 16px 18px;
+    background: var(--cream);
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    font-size: 13px; font-weight: 500;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--cream); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .project-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(13,33,55,0.1);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-visual {
+    background: var(--navy);
+    padding: 48px 40px;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-visual::before {
+    content: '';
+    position: absolute; bottom: -40px; right: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(200,151,58,0.1);
+  }
+  .project-visual.gold-bg {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+  .project-visual.light-bg {
+    background: linear-gradient(135deg, #1a3a5c 0%, #0D2137 100%);
+  }
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: auto;
+  }
+  .project-icon {
+    font-size: 48px; margin-bottom: 16px;
+  }
+  .project-visual-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+  }
+  .project-body { padding: 36px 32px; display: flex; flex-direction: column; }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); margin-bottom: 12px;
+  }
+  .project-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--gray); margin-bottom: 24px; flex: 1;
+  }
+  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag {
+    padding: 4px 10px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    background: rgba(31,78,121,0.08);
+    color: var(--navy-mid);
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600;
+    color: var(--navy-mid); text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .project-link:hover { color: var(--gold); gap: 12px; }
+  .project-link svg { transition: transform 0.2s; }
+  .project-link:hover svg { transform: translateX(2px); }
+
+  /* ── CAPEX CASE STUDIES ── */
+  .cases { background: var(--navy); }
+  .cases .section-title { color: var(--white); }
+  .cases .section-subtitle { color: rgba(255,255,255,0.5); }
+  .cases-list {
+    display: grid; gap: 2px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .case-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 40px; align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .case-item:hover { background: rgba(200,151,58,0.05); }
+  .case-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 900;
+    color: rgba(200,151,58,0.25);
+    line-height: 1;
+  }
+  .case-content { }
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .case-desc {
+    font-size: 14px; line-height: 1.6;
+    color: rgba(255,255,255,0.45);
+    max-width: 600px;
+  }
+  .case-outcome {
+    text-align: right; min-width: 160px;
+  }
+  .case-metric {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .case-metric-label {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .skill-group { }
+  .skill-group-title {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(200,151,58,0.3);
+  }
+  .skill-item {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 14px; color: var(--text);
+  }
+  .skill-bar {
+    width: 80px; height: 3px;
+    background: var(--gray-light);
+    border-radius: 2px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy-mid), var(--gold));
+    animation: fillBar 1.5s ease-out forwards;
+    transform-origin: left;
+  }
+  @keyframes fillBar { from { width: 0; } }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 60px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,151,58,0.2);
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white);
+  }
+  .footer-name span { color: var(--gold); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-left { position: static; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .case-item { grid-template-columns: 1fr; gap: 16px; }
+    .case-num { font-size: 28px; }
+    .case-outcome { text-align: left; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Anuj <span>Raje</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="https://www.linkedin.com/in/anuj-raje-b02148205" target="_blank">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Engineering & Operations</div>
+    <h1>From business case<br>to delivery —<br><em>end to end.</em></h1>
+    <p class="hero-desc">
+      Project Engineer and operations professional with a track record of leading complex capital programs, building investment-grade financial models, and delivering measurable operational improvements in high-stakes manufacturing environments.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">
+        View Projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/anuj-raje-b02148205" target="_blank" class="btn-secondary">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">11+</div>
+      <div class="stat-label">Independent CAPEX projects delivered end-to-end</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">+20%</div>
+      <div class="stat-label">Throughput improvement — robotic packaging line</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">−30%</div>
+      <div class="stat-label">Labor cost reduction across packaging operations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2×</div>
+      <div class="stat-label">Manufacturing throughput via blender CAPEX project</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-eyebrow">About</div>
+      <h2 class="section-title">Engineer.<br>Project leader.<br>Analyst.</h2>
+      <div class="about-tag">Strides Pharmaceutical Inc. — Project Engineer</div>
+      <div class="about-tag" style="margin-top:8px">Stevens Institute of Technology — B.E. Biomedical Engineering</div>
+    </div>
+    <div class="about-right">
+      <p class="about-body">
+        I own projects from the first spreadsheet to the final validation — building the financial cases that determine whether investments get made, then leading the cross-functional teams that execute them. My background spans capital project management, operational improvement, vendor procurement, and applied data science across highly regulated manufacturing environments.
+      </p>
+      <p class="about-body">
+        What sets my work apart is the ability to operate at both the strategic and technical level simultaneously. I can present a depreciation-adjusted ROI model to global leadership and then walk the production floor to validate the engineering assumptions behind it.
+      </p>
+      <p class="about-body">
+        Outside of capital projects, I build analytical tools that make operational decisions more data-driven — most recently a machine learning pipeline that models manufacturing deviation risk, yield, and throughput trade-offs across configurable operational scenarios.
+      </p>
+      <div class="competency-grid">
+        <div class="competency">Capital Project Management</div>
+        <div class="competency">Financial Modeling & ROI Analysis</div>
+        <div class="competency">Demand Planning & Forecasting</div>
+        <div class="competency">Vendor & Procurement Management</div>
+        <div class="competency">Process Improvement</div>
+        <div class="competency">Global Stakeholder Management</div>
+        <div class="competency">Manufacturing Operations</div>
+        <div class="competency">Applied Machine Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-eyebrow">Projects</div>
+    <h2 class="section-title">Analytical work</h2>
+    <p class="section-subtitle">Applied machine learning and data engineering to real-world manufacturing operations challenges.</p>
+
+    <div class="projects-grid">
+      <!-- Featured -->
+      <div class="project-card featured fade-up">
+        <div class="project-visual gold-bg">
+          <div class="project-tag">Featured Project</div>
+          <div>
+            <div class="project-icon">⚗️</div>
+            <div class="project-visual-title">Pharma AI<br>Optimizer</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Pharma AI Optimizer</div>
+          <p class="project-desc">
+            End-to-end analytics pipeline built on synthetic pharmaceutical manufacturing data. Models deviation risk, yield, and throughput drivers using Random Forest classification and regression. Features a scenario-based optimizer that compares maintenance strategies, QA staffing, sensor calibration intervals, and changeover approaches across cost, compliance risk, and capacity trade-offs. Deployed as an interactive Streamlit dashboard for what-if operational and investment analysis.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Random Forest</span>
+          </div>
+          <a href="https://pharma-ai-optimizer.streamlit.app/" target="_blank" class="project-link">
+            Launch Live App
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Microsoft ML -->
+      <div class="project-card fade-up fade-up-delay-1">
+        <div class="project-visual light-bg" style="min-height:200px">
+          <div class="project-tag">Certification Project</div>
+          <div>
+            <div class="project-icon">🤖</div>
+            <div class="project-visual-title">Intelligent Troubleshooting Agent</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-name">RL + NLP Anomaly Detection</div>
+          <p class="project-desc">
+            Designed and implemented an intelligent troubleshooting agent using reinforcement learning and NLP to autonomously detect and resolve system anomalies in real-time manufacturing datasets. Built as part of the Microsoft AI & ML Engineering Professional Certificate.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Reinforcement Learning</span>
+            <span class="tag">NLP</span>
+            <span class="tag">Azure</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPEX CASE STUDIES -->
+<section class="cases" id="cases">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-eyebrow" style="color:var(--gold)">Capital Projects</div>
+    <h2 class="section-title">Selected CAPEX programs</h2>
+    <p class="section-subtitle">End-to-end ownership of capital investment decisions across manufacturing infrastructure, packaging, and automation — from financial business case to operational delivery.</p>
+
+    <div class="cases-list">
+      <div class="case-item fade-up">
+        <div class="case-num">01</div>
+        <div class="case-content">
+          <div class="case-title">US Site Infrastructure Expansion</div>
+          <p class="case-desc">Three independent CAPEX projects (warehouse, DEA vault, DEA cage) for the company's inaugural US facility. Built separate financial models for each incorporating demand forecasts, supply chain costs, depreciation schedules, and ROI analysis. Redesigned physical network layout, product distribution flows, and SAP inventory structures across all three expansions.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">3</div>
+          <div class="case-metric-label">Independent CAPEX projects</div>
+        </div>
+      </div>
+
+      <div class="case-item fade-up fade-up-delay-1">
+        <div class="case-num">02</div>
+        <div class="case-content">
+          <div class="case-title">First-of-Kind Robotic Packaging System</div>
+          <p class="case-desc">Developed CAPEX business case modeling system acquisition, installation, renovation, and downtime costs against manual operator labor spend. Presented ROI analysis to global stakeholders. Successful implementation drove global HQ to approve and budget equivalent systems across all manufacturing lines. Led change management and operator training for adoption.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">+20%</div>
+          <div class="case-metric-label">Throughput increase</div>
+        </div>
+      </div>
+
+      <div class="case-item fade-up fade-up-delay-2">
+        <div class="case-num">03</div>
+        <div class="case-content">
+          <div class="case-title">Cartoner Installation — Labor Optimization</div>
+          <p class="case-desc">CAPEX-justified cartoner program eliminating seven operator positions through automation. Financial case modeled labor cost savings, installation spend, and depreciation to demonstrate sustained ROI. Delivered significant reduction in per-unit labor cost across packaging operations.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">7</div>
+          <div class="case-metric-label">Operator positions automated</div>
+        </div>
+      </div>
+
+      <div class="case-item fade-up fade-up-delay-3">
+        <div class="case-num">04</div>
+        <div class="case-content">
+          <div class="case-title">150 Cu Ft Blender — New Drug Contract</div>
+          <p class="case-desc">CAPEX project supporting a new drug contract requiring increased manufacturing capacity. Demand planning and supply chain viability analysis justified equipment investment against contract economics. Doubling of manufacturing throughput directly doubled contract ROI.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">2×</div>
+          <div class="case-metric-label">Manufacturing throughput</div>
+        </div>
+      </div>
+
+      <div class="case-item fade-up">
+        <div class="case-num">05</div>
+        <div class="case-content">
+          <div class="case-title">Unit Dose Nasal Spray Packaging Line</div>
+          <p class="case-desc">End-to-end CAPEX ownership for a new drug contract — from demand planning and financial justification through cross-functional procurement, equipment validation, and launch readiness. Reduced launch delays and contributed directly to revenue growth at the site.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">+15%</div>
+          <div class="case-metric-label">Revenue growth contribution</div>
+        </div>
+      </div>
+
+      <div class="case-item fade-up fade-up-delay-1">
+        <div class="case-num">06</div>
+        <div class="case-content">
+          <div class="case-title">SAP S/4HANA — LabWare LIMS Integration</div>
+          <p class="case-desc">US site lead for enterprise-wide lab automation initiative. Oversaw end-to-end validation strategy, risk assessments, interface qualification, and change control to enable compliant bidirectional data exchange between QC and ERP systems under 21 CFR Part 11 and cGMP requirements.</p>
+        </div>
+        <div class="case-outcome">
+          <div class="case-metric">US</div>
+          <div class="case-metric-label">Site Lead</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-eyebrow">Expertise</div>
+    <h2 class="section-title">Skills & capabilities</h2>
+    <p class="section-subtitle">Built across capital project delivery, manufacturing operations, and applied machine learning.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Project & Operations Management</div>
+        <div class="skill-item">Capital Project Management <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item">Financial Modeling & ROI Analysis <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item">Procurement & Vendor Management <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item">Global Stakeholder Management <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">Process Improvement <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+        <div class="skill-item">Manufacturing Operations <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+      </div>
+      <div class="skill-group fade-up fade-up-delay-1">
+        <div class="skill-group-title">Analytics & Technology</div>
+        <div class="skill-item">Python <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">SQL <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item">TensorFlow / scikit-learn <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+        <div class="skill-item">SAP S/4HANA <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+        <div class="skill-item">Statistical Process Control <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item">LIMS / Valgenesis <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      </div>
+      <div class="skill-group fade-up fade-up-delay-2">
+        <div class="skill-group-title">Regulatory & Quality</div>
+        <div class="skill-item">FDA cGMP / 21 CFR Part 11 <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item">CQV / CSV <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+        <div class="skill-item">FMEA / CAPA <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item">FDA Audit Defense (SME) <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item">ISO 13485 / ISO 10993 <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item">URS / DQ / IQ / OQ / PQ <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Anuj <span>Raje</span></div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/anuj-raje-b02148205" target="_blank">LinkedIn</a>
+    <a href="https://github.com/araje13" target="_blank">GitHub</a>
+    <a href="https://pharma-ai-optimizer.streamlit.app/" target="_blank">Pharma AI Optimizer</a>
+  </div>
+  <div class="footer-copy">Edison, NJ · US Citizen</div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
